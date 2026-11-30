@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Counterexamples to Eremenko's conjecture"
+  description: >-
+    Eremenko's conjecture was a major problem in holomorphic dynamics, specifically the dynamics of transcendental entire functions. It asked whether every connected component of the escaping set of such a function is unbounded. Here the escaping set is the set of points that tend to infinity under iteration of the function.
+    Martí-Pete, Rempe and Waterman disproved the conjecture in a paper published in 2025.
+    This project formalises these counterexamples. More specifically, it formalises two numbered theorems from that paper. Theorem 1.2 shows that every nonempty full compact continuum can be realised as a component of the escaping set of a transcendental entire function. Theorem 7.1 describes the counterexample in more detail when the component is a single point. The nonnegative real axis lies in the Julia set and is a connected component of the union of the Julia, escaping and bungee sets. Its endpoint escapes and forms a one-point escaping component; every other point of the ray belongs to the bungee set.
+    An immediate corollary is that Eremenko's conjecture is false. The formalisation contains this statement as a separate theorem in its challenge file.
+    The rest of the paper is outside the scope of this formalisation.
+  authors:
+    - name: "Lasse Rempe"
+      orcid: "0000-0001-8032-8580"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Lasse Rempe"
+      orcid: "0000-0001-8032-8580"
+
+classification:
+  arxiv: ["math.DS", "math.CV"]
+  msc2020: ["37F10", "30D05", "37B45"]
+
+sources:
+  - title: "Eremenko's conjecture, wandering Lakes of Wada, and maverick points"
+    authors: ["David Martí-Pete", "Lasse Rempe", "James Waterman"]
+    id: "https://doi.org/10.1090/jams/1049"
+    type: "paper"
+    location: "Journal of the American Mathematical Society 38 (2025), 877-918."
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Lasse Rempe, a coauthor of the paper, directed the formalisation.
+  - title: "Eremenko's conjecture, wandering Lakes of Wada, and maverick points (author-accepted manuscript)"
+    authors: ["David Martí-Pete", "Lasse Rempe", "James Waterman"]
+    id: "https://arxiv.org/abs/2108.10256v5"
+    type: "paper"
+    relationship: "background"
+    note: "Author-accepted manuscript of the published article (arXiv v5)."
+
+status:
+  scope: >-
+    All three Solution theorems compile with Lean 4.35.0-rc2 and passed the
+    local Comparator, including checks by Lean, NanoDa and con-ron.
+    The protected Palomar replay has not been run.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "EremenkosConjecture.Palomar.eremenko_conjecture_false"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "EremenkosConjecture.Palomar.theorem_1_2"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "EremenkosConjecture.Palomar.theorem_7_1"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Paper mathematics and formalisation direction by Lasse Rempe"
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "OpenAI Codex and Lean 4"
+      tool_setup: "Substantial AI-assisted Lean proof development, porting, documentation and checking"
+  cost:
+    wall_time: "Not tracked across development sessions"
+    spend_usd: "not tracked"
+    hardware: "Local Lean checker and API agents"
+  prompting_notes: >-
+    Lasse Rempe directed the formalisation and set its scope. The formalisation itself was mainly carried out autonomously by the AI agent, with occasional direction from Lasse Rempe regarding proof routes. The challenge statements were developed with substantial contributions by both the author and the AI agent; the finished Challenge file was checked manually by the author for fidelity with the intended statements.
+
+fidelity:
+  divergences: >-
+    The formalisation covers Theorems 1.2 and 7.1 and their counterexample
+    corollary. The Fatou set is defined by equicontinuity of sphere-valued
+    iterates on an open neighbourhood, as in the paper.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Microsoft Copilot (Sol 6.2)"
+  notes: >-
+    Microsoft Copilot reviewed the three written statements, the public Lean
+    interface, the Comparator configuration and the submission metadata. It
+    confirmed the component-of-the-union wording of Theorem 7.1 against both
+    the published article and arXiv v5. The reviewer did not
+    inspect the full imported proof library or run the official Comparator or
+    protected Palomar replay. The local Lean build and axiom audit are recorded
+    separately in docs/VERIFICATION_2026-11-29.md.

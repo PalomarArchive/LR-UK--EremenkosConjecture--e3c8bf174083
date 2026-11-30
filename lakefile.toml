@@ -1,0 +1,40 @@
+name = "EremenkoCounterexamples"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+experimental.module = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+[[lean_lib]]
+name = "TauCeti"
+
+[[lean_lib]]
+name = "Schoenflies"
+
+[[lean_lib]]
+name = "Runge"
+
+[[lean_lib]]
+name = "FunctionTheory"
+
+[[lean_lib]]
+name = "ComplexApproximation"
+
+[[lean_lib]]
+name = "ComplexDynamics"
+
+[[lean_lib]]
+name = "EremenkosConjecture"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

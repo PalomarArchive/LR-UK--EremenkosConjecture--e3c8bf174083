@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EremenkosConjecture.Palomar.eremenko_conjecture_false",
+    "EremenkosConjecture.Palomar.theorem_1_2",
+    "EremenkosConjecture.Palomar.theorem_7_1"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
